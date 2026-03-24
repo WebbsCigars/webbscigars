@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find c:UsersAdministratorDesktopecommerce-luxury-cigars-7supabase -type f -name *.toml -o -name *.json)",
+      "Bash(find c:UsersAdministratorDesktopecommerce-luxury-cigars-7 -maxdepth 3 -type f \\\\\\(-name *.toml -o -name .env* -o -name *config* \\\\\\))",
+      "Bash(find c:UsersAdministratorDesktopecommerce-luxury-cigars-7src -type f \\\\\\(-name *.ts -o -name *.tsx \\\\\\))",
+      "Bash(find c:UsersAdministratorDesktopecommerce-luxury-cigars-7 -maxdepth 2 -name *.md)",
+      "Bash(supabase --version)",
+      "Bash(npm --version)",
+      "Bash(npx --version)",
+      "Bash(npm install:*)",
+      "Bash(scoop --version)",
+      "Bash(winget --version)",
+      "Bash(winget install:*)",
+      "Bash(powershell -Command \"Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; irm get.scoop.sh | iex\")",
+      "Bash(powershell -Command \"scoop bucket add supabase https://github.com/supabase/scoop-bucket.git; scoop install supabase\")",
+      "Bash(export PATH=\"$HOME/scoop/shims:$PATH\")",
+      "Bash(scoop bucket:*)",
+      "Bash(scoop install:*)",
+      "Bash(deno --version)",
+      "Bash(supabase login:*)"
+    ]
+  }
+}
