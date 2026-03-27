@@ -85,8 +85,22 @@ export default function GiftCardsPage() {
   const handleAddToCart = () => {
     if (!validateForm()) return;
 
-    const product = products.find(p => p.price === selectedDenom);
-    if (!product) return;
+    let product = products.find(p => p.price === selectedDenom);
+    if (!product) {
+      // Fallback if gift card products are not initialized in the database yet
+      const denomInfo = DENOMINATIONS.find(d => d.value === selectedDenom);
+      if (!denomInfo) return;
+      
+      product = {
+        id: `gift-card-${selectedDenom}`,
+        name: `${denomInfo.label} Gift Card`,
+        handle: `gift-card-${selectedDenom}`,
+        price: selectedDenom,
+        description: denomInfo.description,
+        images: [],
+        metadata: {}
+      };
+    }
 
     setLoading(true);
 
