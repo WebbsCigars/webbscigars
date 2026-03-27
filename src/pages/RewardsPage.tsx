@@ -169,8 +169,8 @@ export default function RewardsPage() {
     ? currentTier.name === 'Gold'
       ? 100
       : currentTier.name === 'Silver'
-        ? Math.min(100, ((balance.total_earned - 500) / 500) * 100)
-        : Math.min(100, (balance.total_earned / 500) * 100)
+        ? Math.min(100, (((balance.total_earned || 0) - 500) / 500) * 100)
+        : Math.min(100, (((balance.total_earned || 0)) / 500) * 100)
     : 0;
 
   return (
@@ -264,10 +264,10 @@ export default function RewardsPage() {
                     <div className="text-left lg:text-right">
                       <p className="text-[#8B7355] font-serif text-xs tracking-wider uppercase">Available Points</p>
                       <p className="font-serif text-4xl font-bold" style={{ color: currentTier.color }}>
-                        {balance.balance.toLocaleString()}
+                        {(balance.balance || 0).toLocaleString()}
                       </p>
                       <p className="text-[#5A4A3A] font-serif text-xs">
-                        = ${(balance.balance / 100).toFixed(2)} in rewards
+                        = ${((balance.balance || 0) / 100).toFixed(2)} in rewards
                       </p>
                     </div>
                   </div>
@@ -278,19 +278,19 @@ export default function RewardsPage() {
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                     <div className="bg-[#0D0D0D] rounded-lg p-4 border border-[#3E2723]/30">
                       <p className="text-[#5A4A3A] font-serif text-xs uppercase tracking-wider">Total Earned</p>
-                      <p className="text-[#C9A961] font-serif text-xl font-bold mt-1">{balance.total_earned.toLocaleString()}</p>
+                      <p className="text-[#C9A961] font-serif text-xl font-bold mt-1">{(balance.total_earned || 0).toLocaleString()}</p>
                     </div>
                     <div className="bg-[#0D0D0D] rounded-lg p-4 border border-[#3E2723]/30">
                       <p className="text-[#5A4A3A] font-serif text-xs uppercase tracking-wider">Redeemed</p>
-                      <p className="text-[#D4C5A9] font-serif text-xl font-bold mt-1">{balance.total_redeemed.toLocaleString()}</p>
+                      <p className="text-[#D4C5A9] font-serif text-xl font-bold mt-1">{(balance.total_redeemed || 0).toLocaleString()}</p>
                     </div>
                     <div className="bg-[#0D0D0D] rounded-lg p-4 border border-[#3E2723]/30">
                       <p className="text-[#5A4A3A] font-serif text-xs uppercase tracking-wider">Orders</p>
-                      <p className="text-[#D4C5A9] font-serif text-xl font-bold mt-1">{balance.total_orders}</p>
+                      <p className="text-[#D4C5A9] font-serif text-xl font-bold mt-1">{balance.total_orders || 0}</p>
                     </div>
                     <div className="bg-[#0D0D0D] rounded-lg p-4 border border-[#3E2723]/30">
                       <p className="text-[#5A4A3A] font-serif text-xs uppercase tracking-wider">Reward Value</p>
-                      <p className="text-emerald-400 font-serif text-xl font-bold mt-1">${(balance.balance / 100).toFixed(2)}</p>
+                      <p className="text-emerald-400 font-serif text-xl font-bold mt-1">${((balance.balance || 0) / 100).toFixed(2)}</p>
                     </div>
                   </div>
 
